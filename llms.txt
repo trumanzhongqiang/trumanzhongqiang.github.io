@@ -4,6 +4,7 @@
 
 ## 文章
 
+- [九个月前我说要让 AI 提到我，今天终于动手了（Nine Months Ago I Wrote About AIO. Today I Finally Did It.）](https://zhongqiang.wang/project.html?doc=writing%2F2026-12-07%2Faio-practice.md): 把自己的博客改造成 AI 可读：动态 meta、JSON-LD、sitemap、RSS、llms.txt，以及 canonical 指向 www 却 301 到裸域的坑。
 - [当 AI 开始自己花钱（When AI Starts Spending Money）](https://zhongqiang.wang/project.html?doc=writing%2F2026-03-07%2Faio-thinking.md): GEO 是让 AI 提到你，AIO 是让 AI 直接调用你的服务。从曝光逻辑到调用逻辑，谈个人网站为什么必须变得机器可读。
 - [当对话框消失之后（When the Chat Box Disappears）](https://zhongqiang.wang/project.html?doc=writing%2F2026-01-13%2F13o2TtEe.md): AI 的入口正在从独立的对话 App 消失，藏进微信、飞书和每个功能背后。对话框消失之后，产品该长什么样？
 - [别把 AI 当搜索引擎（Don't Treat AI Like a Search Engine）](https://zhongqiang.wang/project.html?doc=writing%2F2026-01-10%2F1leRtort.md): Zero-shot 提示就是把 AI 当搜索引擎：扔一个问题进去，指望它自己悟。做 AI 教练产品时悟到的提示词方法论。

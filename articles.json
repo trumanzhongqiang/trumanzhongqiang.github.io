@@ -1,5 +1,37 @@
 [
     {
+        "id": "aio-practice",
+        "date": "2026-12-07",
+        "tags": [
+            "Practice"
+        ],
+        "title": {
+            "zh": "九个月前我说要让 AI 提到我，今天终于动手了",
+            "en": "Nine Months Ago I Wrote About AIO. Today I Finally Did It."
+        },
+        "summary": {
+            "zh": "把自己的博客改造成 AI 可读：动态 meta、JSON-LD、sitemap、RSS、llms.txt，以及 canonical 指向 www 却 301 到裸域的坑。",
+            "en": "Making my blog machine-readable: dynamic meta, JSON-LD, sitemap, RSS, llms.txt — and the canonical-host pitfall."
+        },
+        "path": "writing/2026-12-07/aio-practice.md"
+    },
+    {
+        "id": "six-skills-review",
+        "date": "2026-12-14",
+        "tags": [
+            "Practice"
+        ],
+        "title": {
+            "zh": "一个月开源六个 Agent Skill 之后，我学到的",
+            "en": "What I Learned Open-Sourcing Six Agent Skills in One Month"
+        },
+        "summary": {
+            "zh": "事实核查放在生成之前、保留可编辑的中间产物、能力分层降级、AI 做结构人做判断——六个开源 Skill 复盘出的四条方法论。",
+            "en": "Four methodology lessons from six open-source Agent Skills: fact-check first, keep editable intermediates, layered capability, AI builds structure."
+        },
+        "path": "writing/2026-12-14/six-skills-review.md"
+    },
+    {
         "id": "aio-thinking",
         "date": "2026-03-07",
         "tags": [

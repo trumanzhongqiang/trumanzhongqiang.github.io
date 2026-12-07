@@ -51,6 +51,16 @@ function write(name, content) {
     console.log('✓ generated ' + name);
 }
 
+// ---------- 发布过滤（定时发布：未来日期不进任何 SEO 文件） ----------
+
+const sorted = [...articles]
+    .filter(a => {
+        // 当天零点（北京时间）起即视为已发布；月度日期视为当月 1 日
+        const d = /^\d{4}-\d{2}$/.test(a.date) ? a.date + '-01' : a.date;
+        return new Date(d + 'T00:00:00+08:00') <= new Date();
+    })
+    .sort((a, b) => new Date(b.date) - new Date(a.date));
+
 // ---------- sitemap.xml ----------
 
 const staticPages = [
@@ -60,7 +70,7 @@ const staticPages = [
 ];
 
 const docPages = [
-    ...articles.map(a => ({ loc: pageUrl(a.path), priority: '0.7', lastmod: isoDate(a.date) })),
+    ...sorted.map(a => ({ loc: pageUrl(a.path), priority: '0.7', lastmod: isoDate(a.date) })),
     ...projects.map(p => ({ loc: pageUrl(p.path), priority: '0.7' }))
 ];
 
@@ -77,8 +87,6 @@ ${[...staticPages, ...docPages].map(p => `    <url>
 write('sitemap.xml', sitemap);
 
 // ---------- rss.xml ----------
-
-const sorted = [...articles].sort((a, b) => new Date(b.date) - new Date(a.date));
 
 const rssItems = sorted.map(a => {
     const title = a.title.zh || a.title.en;

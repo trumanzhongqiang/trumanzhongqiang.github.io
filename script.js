@@ -107,11 +107,19 @@ document.addEventListener('DOMContentLoaded', () => {
             articlesCache = await response.json();
             // Sort by date descending once
             articlesCache.sort((a, b) => new Date(b.date) - new Date(a.date));
+            // 定时发布：未来日期的文章不出现在列表/RSS/相关推荐，直到日期到达
+            articlesCache = articlesCache.filter(item => isPublished(item.date));
             return articlesCache;
         } catch (err) {
             console.error('Error loading articles:', err);
             return [];
         }
+    }
+
+    function isPublished(date) {
+        // 支持 "YYYY-MM-DD"（月度日期视为当月即发布）；当天零点（北京时间）起即视为已发布
+        const d = /^\d{4}-\d{2}$/.test(date) ? date + '-01' : date;
+        return new Date(d + 'T00:00:00+08:00') <= new Date();
     }
 
     async function renderArticles() {

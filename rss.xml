@@ -7,6 +7,13 @@
     <language>zh-cn</language>
     <atom:link href="https://zhongqiang.wang/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+        <title>九个月前我说要让 AI 提到我，今天终于动手了</title>
+        <link>https://zhongqiang.wang/project.html?doc=writing%2F2026-12-07%2Faio-practice.md</link>
+        <guid isPermaLink="true">https://zhongqiang.wang/project.html?doc=writing%2F2026-12-07%2Faio-practice.md</guid>
+        <pubDate>Mon, 07 Dec 2026 01:00:00 GMT</pubDate>
+        <description>把自己的博客改造成 AI 可读：动态 meta、JSON-LD、sitemap、RSS、llms.txt，以及 canonical 指向 www 却 301 到裸域的坑。</description>
+    </item>
+    <item>
         <title>当 AI 开始自己花钱</title>
         <link>https://zhongqiang.wang/project.html?doc=writing%2F2026-03-07%2Faio-thinking.md</link>
         <guid isPermaLink="true">https://zhongqiang.wang/project.html?doc=writing%2F2026-03-07%2Faio-thinking.md</guid>
