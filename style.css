@@ -1154,3 +1154,144 @@ footer {
     color: var(--bg-color);
     text-decoration: none;
 }
+/* ====== Open Source Skills Section ====== */
+.section-sub {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin: -1.25rem 0 1.5rem 0;
+}
+
+.opensource-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+}
+
+.opensource-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem 1.4rem;
+    border: 1px solid rgba(136, 146, 176, 0.25);
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.opensource-card:hover {
+    border-color: var(--highlight);
+    transform: translateY(-2px);
+}
+
+.opensource-name {
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.opensource-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    flex: 1;
+}
+
+.opensource-links {
+    margin-top: 0.9rem;
+    display: flex;
+    gap: 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+}
+
+.opensource-links a {
+    color: var(--highlight);
+    white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+    .opensource-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ====== Article Meta Bar ====== */
+.article-meta {
+    margin: 0 0 2rem 0;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(136, 146, 176, 0.2);
+}
+
+.article-meta-row {
+    display: flex;
+    gap: 1.25rem;
+    align-items: baseline;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.article-meta-tags {
+    margin-top: 0.5rem;
+}
+
+/* ====== Related Content ====== */
+.related-articles {
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(136, 146, 176, 0.2);
+}
+
+.related-articles h3 {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.related-articles ul {
+    list-style: none;
+    padding: 0;
+}
+
+.related-articles li {
+    padding: 0.4rem 0;
+}
+
+.related-articles a {
+    color: var(--text-secondary);
+}
+
+.related-articles a:hover {
+    color: var(--highlight);
+}
+
+/* ====== Filter Bar (list.html) ====== */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1.75rem;
+}
+
+.filter-chip {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    padding: 0.3rem 0.9rem;
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid rgba(136, 146, 176, 0.3);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filter-chip:hover {
+    color: var(--highlight);
+    border-color: var(--highlight);
+}
+
+.filter-chip.active {
+    color: var(--bg-color);
+    background: var(--highlight);
+    border-color: var(--highlight);
+}

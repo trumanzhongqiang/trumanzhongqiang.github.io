@@ -9,6 +9,10 @@
             "zh": "当 AI 开始自己花钱",
             "en": "When AI Starts Spending Money"
         },
+        "summary": {
+            "zh": "GEO 是让 AI 提到你，AIO 是让 AI 直接调用你的服务。从曝光逻辑到调用逻辑，谈个人网站为什么必须变得机器可读。",
+            "en": "GEO gets AI to mention you; AIO gets AI to call your service directly. Why personal sites must become machine-readable."
+        },
         "path": "writing/2026-03-07/aio-thinking.md"
     },
     {
@@ -20,6 +24,10 @@
         "title": {
             "zh": "当对话框消失之后",
             "en": "When the Chat Box Disappears"
+        },
+        "summary": {
+            "zh": "AI 的入口正在从独立的对话 App 消失，藏进微信、飞书和每个功能背后。对话框消失之后，产品该长什么样？",
+            "en": "AI is disappearing from standalone chat apps and hiding inside WeChat, Feishu, and every feature. What should products look like after the chat box disappears?"
         },
         "path": "writing/2026-01-13/13o2TtEe.md"
     },
@@ -33,6 +41,10 @@
             "zh": "别把 AI 当搜索引擎",
             "en": "Don't Treat AI Like a Search Engine"
         },
+        "summary": {
+            "zh": "Zero-shot 提示就是把 AI 当搜索引擎：扔一个问题进去，指望它自己悟。做 AI 教练产品时悟到的提示词方法论。",
+            "en": "Zero-shot prompting is treating AI like a search engine: throw in a question and hope it figures things out. Prompting methodology learned while building an AI Coach product."
+        },
         "path": "writing/2026-01-10/1leRtort.md"
     },
     {
@@ -44,6 +56,10 @@
         "title": {
             "zh": "我让 AI 接管了我的手机",
             "en": "I Let AI Take Over My Phone"
+        },
+        "summary": {
+            "zh": "AutoGLM 手机自动化实测：屏幕亮起、微信打开、消息发出，全程没碰手机。AI Agent 走向真机的第一手体验。",
+            "en": "Hands-on with AutoGLM mobile automation: screen lights up, WeChat opens, message sent — without touching the phone."
         },
         "path": "writing/2025-12-12/autoglm.md"
     },
@@ -57,6 +73,10 @@
             "zh": "做一个 AI 教练产品，我学到的三件事",
             "en": "Three Things I Learned Building an AI Coach Product"
         },
+        "summary": {
+            "zh": "把企业销售培训从看完课、考过试，重构成对练和过程反馈。AI 教练产品从 0 到 1 的实战复盘。",
+            "en": "Rebuilding corporate sales training around practice and in-conversation feedback instead of course completion. A 0-to-1 retrospective."
+        },
         "path": "writing/2025-12-07/aicoach-review.md"
     },
     {
@@ -68,6 +88,10 @@
         "title": {
             "zh": "我养死了一盆百叶竹，然后做了一个 AI",
             "en": "I Killed a Bamboo Plant, Then Built an AI"
+        },
+        "summary": {
+            "zh": "养死一盆百叶竹之后做了 PlantCare：拍张照识别植物、告诉你怎么养。一个 AI 小项目的完整记录。",
+            "en": "After killing a bamboo plant, I built PlantCare: snap a photo, identify the plant, learn how to keep it alive. A full record of a small AI project."
         },
         "path": "writing/2025-12-01/1Cd1-UO3.md"
     }

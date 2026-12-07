@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>https://www.zhongqiang.wang/</loc>
+        <changefreq>weekly</changefreq>
+        <priority>1.0</priority>
+    </url>
+    <url>
+        <loc>https://www.zhongqiang.wang/list.html?type=writings</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.zhongqiang.wang/list.html?type=projects</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.zhongqiang.wang/project.html?doc=writing%2F2026-03-07%2Faio-thinking.md</loc>
+        <lastmod>2026-03-07</lastmod>
+        
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://www.zhongqiang.wang/project.html?doc=writing%2F2026-01-13%2F13o2TtEe.md</loc>
+        <lastmod>2026-01-13</lastmod>
+        
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://www.zhongqiang.wang/project.html?doc=writing%2F2026-01-10%2F1leRtort.md</loc>
+        <lastmod>2026-01-10</lastmod>
+        
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://www.zhongqiang.wang/project.html?doc=writing%2F2025-12-12%2Fautoglm.md</loc>
+        <lastmod>2025-12-12</lastmod>
+        
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://www.zhongqiang.wang/project.html?doc=writing%2F2025-12-07%2Faicoach-review.md</loc>
+        <lastmod>2025-12-07</lastmod>
+        
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://www.zhongqiang.wang/project.html?doc=writing%2F2025-12-01%2F1Cd1-UO3.md</loc>
+        <lastmod>2025-12-01</lastmod>
+        
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://www.zhongqiang.wang/project.html?doc=projects%2Fmedical-comic.md</loc>
+        
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://www.zhongqiang.wang/project.html?doc=writing%2F2025-12-07%2Faicoach-review.md</loc>
+        
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://www.zhongqiang.wang/project.html?doc=projects%2Fskylark-pen.md</loc>
+        
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://www.zhongqiang.wang/project.html?doc=projects%2Fscience-comic-skill.md</loc>
+        
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://www.zhongqiang.wang/project.html?doc=projects%2Fbiography-skill.md</loc>
+        
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://www.zhongqiang.wang/project.html?doc=projects%2Fmusic-skill.md</loc>
+        
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://www.zhongqiang.wang/project.html?doc=projects%2Fhome-menu-skill.md</loc>
+        
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://www.zhongqiang.wang/project.html?doc=projects%2Flyrics-align-lrc.md</loc>
+        
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://www.zhongqiang.wang/project.html?doc=projects%2Flittle-ai-assistant.md</loc>
+        
+        <priority>0.7</priority>
+    </url>
+</urlset>

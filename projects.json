@@ -56,5 +56,124 @@
         "cover": "projects/skylark-pen-cover.svg",
         "path": "projects/skylark-pen.md",
         "pin": 2
+    },
+    {
+        "id": "science-comic-skill",
+        "kind": "skill",
+        "date": "2025-10",
+        "tags": [
+            "Agent Skill",
+            "Science Communication"
+        ],
+        "title": {
+            "zh": "科普漫画 Skill",
+            "en": "Science Comic Skill"
+        },
+        "summary": {
+            "zh": "给自媒体一键生成科普条漫的 Agent Skill：事实核查 → 角色卡锚定 → 分镜 → 逐格出图 → 文字合成。",
+            "en": "An Agent Skill that turns a topic into a readable science comic: fact-check → character anchoring → storyboarding → panel rendering → text synthesis."
+        },
+        "cover": "projects/science-comic-skill-cover.svg",
+        "path": "projects/science-comic-skill.md",
+        "repo": "https://github.com/trumanzhongqiang/science-comic-skill"
+    },
+    {
+        "id": "biography-skill",
+        "kind": "skill",
+        "date": "2025-10",
+        "tags": [
+            "Agent Skill",
+            "Writing"
+        ],
+        "title": {
+            "zh": "个人传记 Skill",
+            "en": "Biography Skill"
+        },
+        "summary": {
+            "zh": "帮普通人写个人传记的 Agent Skill：访谈式采集回忆 → 自动整理时间线 → 章节化成稿。",
+            "en": "An Agent Skill that helps ordinary people write their biography: interview-style memory capture → auto timeline → chaptered manuscript."
+        },
+        "cover": "projects/biography-skill-cover.svg",
+        "path": "projects/biography-skill.md",
+        "repo": "https://github.com/trumanzhongqiang/biography-skill"
+    },
+    {
+        "id": "music-skill",
+        "kind": "skill",
+        "date": "2025-10",
+        "tags": [
+            "Agent Skill",
+            "Music"
+        ],
+        "title": {
+            "zh": "原创音乐 Skill",
+            "en": "Music Skill"
+        },
+        "summary": {
+            "zh": "从一句情绪到一首完整的歌：歌词 → 曲风提示词 → MV 概念 → 分镜 → 视频提示词，Suno-ready。",
+            "en": "From one emotion to a complete song: lyrics → style prompts → MV concept → storyboard → video prompts. Suno-ready."
+        },
+        "cover": "projects/music-skill-cover.svg",
+        "path": "projects/music-skill.md",
+        "repo": "https://github.com/trumanzhongqiang/music-skill"
+    },
+    {
+        "id": "home-menu-skill",
+        "kind": "skill",
+        "date": "2025-10",
+        "tags": [
+            "Agent Skill",
+            "Family"
+        ],
+        "title": {
+            "zh": "私房菜 Skill",
+            "en": "Home Menu Skill"
+        },
+        "summary": {
+            "zh": "帮每个家庭设计专属菜单的 Agent Skill：家庭画像 → 周菜单 → 采购清单 → 反馈进化，越用越懂你家的胃。",
+            "en": "An Agent Skill that designs a family's own weekly menu: family profile → menu → shopping list → feedback loop."
+        },
+        "cover": "projects/home-menu-skill-cover.svg",
+        "path": "projects/home-menu-skill.md",
+        "repo": "https://github.com/trumanzhongqiang/home-menu-skill"
+    },
+    {
+        "id": "lyrics-align-lrc",
+        "kind": "skill",
+        "date": "2025-10",
+        "tags": [
+            "Agent Skill",
+            "Audio"
+        ],
+        "title": {
+            "zh": "歌词对齐 LRC Skill",
+            "en": "Lyrics Align LRC Skill"
+        },
+        "summary": {
+            "zh": "把歌曲音频和用户原词对齐成行级 LRC：本机 whisper.cpp 只提供时间，正文保持原词不动。",
+            "en": "Line-level LRC from audio plus original lyrics: local whisper.cpp provides timing only, the lyrics stay untouched."
+        },
+        "cover": "projects/lyrics-align-lrc-cover.svg",
+        "path": "projects/lyrics-align-lrc.md",
+        "repo": "https://github.com/trumanzhongqiang/lyrics-align-lrc"
+    },
+    {
+        "id": "little-ai-assistant",
+        "kind": "skill",
+        "date": "2023-12 - 2024-11",
+        "tags": [
+            "LLM App",
+            "Independent Dev"
+        ],
+        "title": {
+            "zh": "小 AI 助理",
+            "en": "Little AI Assistant"
+        },
+        "summary": {
+            "zh": "全职独立开发期的核心作品：一个面向个人用户的全能 AI 助理产品，跑通 AI 工具 + 知识付费闭环。",
+            "en": "The core work of a full-time indie dev period: an all-in-one AI assistant for individual users, validated with a paid community."
+        },
+        "cover": "projects/little-ai-assistant-cover.svg",
+        "path": "projects/little-ai-assistant.md"
     }
 ]

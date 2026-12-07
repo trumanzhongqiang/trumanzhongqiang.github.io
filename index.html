@@ -1,16 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zhongqiang | AI Product Manager</title>
+    <title>Zhongqiang | AI 产品经理 · Agent 与企业级 AI 应用</title>
+    <meta name="description" content="Zhongqiang，AI 产品经理，6 年经验，专注 Agent 与企业级 AI 应用。云雀智能笔获 IF 设计金奖，主导 AI Coach 企业培训产品，开源多个 AI Agent Skill（科普漫画、音乐创作、个人传记）。这里沉淀他的项目复盘与方法论文章。">
+    <link rel="canonical" href="https://www.zhongqiang.wang/">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Zhongqiang">
+    <meta property="og:title" content="Zhongqiang | AI 产品经理 · Agent 与企业级 AI 应用">
+    <meta property="og:description" content="AI 产品经理，专注 Agent 与企业级 AI 应用。项目复盘、方法论文章与开源 Agent Skills。">
+    <meta property="og:url" content="https://www.zhongqiang.wang/">
+    <meta property="og:image" content="https://www.zhongqiang.wang/avatar.jpg">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Zhongqiang | AI 产品经理">
+    <meta name="twitter:description" content="专注 Agent 与企业级 AI 应用。项目复盘、方法论文章与开源 Agent Skills。">
+    <meta name="twitter:image" content="https://www.zhongqiang.wang/avatar.jpg">
+    <!-- RSS -->
+    <link rel="alternate" type="application/rss+xml" title="Zhongqiang 的文章 RSS" href="https://www.zhongqiang.wang/rss.xml">
+    <!-- Structured data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Zhongqiang",
+        "url": "https://www.zhongqiang.wang/",
+        "email": "mailto:zhongqiang.wang@foxmail.com",
+        "jobTitle": "AI Product Manager",
+        "description": "AI 产品经理，6 年经验，专注 Agent 与企业级 AI 应用",
+        "knowsAbout": ["AI Agent", "LLM 应用", "AI Native 产品", "智能硬件", "SaaS"],
+        "sameAs": ["https://github.com/trumanzhongqiang"]
+    }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3.1">
+    <link rel="stylesheet" href="style.css?v=4.0">
 </head>
 
 <body>
@@ -27,9 +59,10 @@
             </button>
             <nav class="main-nav" id="main-nav">
                 <a href="#" class="nav-link active">Home</a>
-                <a href="#projects" class="nav-link" data-i18n="section.projects">Projects</a>
-                <a href="#writings" class="nav-link" data-i18n="section.writings">Writings</a>
-                <a href="#about" class="nav-link" data-i18n="timeline.title">Experience</a>
+                <a href="#projects" class="nav-link" data-i18n="section.projects">项目</a>
+                <a href="#opensource" class="nav-link" data-i18n="section.opensource">开源</a>
+                <a href="#writings" class="nav-link" data-i18n="section.writings">思考</a>
+                <a href="#about" class="nav-link" data-i18n="timeline.title">经历</a>
             </nav>
             <div class="header-right">
                 <button id="lang-toggle" class="lang-btn" aria-label="Toggle Language">
@@ -81,10 +114,10 @@
         <section class="intro">
             <div class="intro-text">
                 <h1 class="hero-title" data-i18n="intro.title">
-                    Hi！I'm <span class="sticker">@DaLin</span>
+                    Hi！I'm <span class="sticker">@Zhongqiang</span>
                 </h1>
-                <p data-i18n="intro.role">AI Product Manager | 6 Years Exp | Focus on Agent & Enterprise AI Applications</p>
-                <p data-i18n="intro.desc">Experience in AI, smart hardware and SaaS products. Skylark Smart Pen won IF Design Gold Award. Focused on LLM applications for the past three years, independently developed 'Little AI Assistant', currently leading AI Coach partnership with a top collaboration platform, enabling AI-driven business growth.</p>
+                <p data-i18n="intro.role">AI 产品经理 | 6 年经验 | 专注 Agent 与企业级 AI 应用</p>
+                <p data-i18n="intro.desc">AI、智能硬件与 SaaS 产品经验，云雀智能笔获 IF 设计金奖。近三年专注大模型应用落地，曾独立开发「小 AI 助理」，目前负责 AI Coach 与头部协作平台战略合作。这里沉淀我做过的项目、跑通的方法和开源的 Agent Skills。</p>
             </div>
             <img src="avatar.jpg?v=3" alt="zhongqiang" class="avatar">
         </section>
@@ -111,6 +144,17 @@
                         <polyline points="9 18 15 12 9 6"></polyline>
                     </svg>
                 </button>
+            </div>
+        </section>
+
+        <!-- Open Source Skills -->
+        <section class="opensource" id="opensource">
+            <div class="section-header">
+                <h2 data-i18n="section.opensource">开源</h2>
+            </div>
+            <p class="section-sub" data-i18n="opensource.sub">跑通的方法打包成可复用的 Agent Skill，全部 MIT 开源。</p>
+            <div class="opensource-grid" id="opensource-grid">
+                <!-- Rendered from projects.json (kind: "skill") -->
             </div>
         </section>
 
@@ -170,11 +214,11 @@
         </section>
 
         <footer>
-            <p data-i18n="footer.text">Designed & Built by DaLin</p>
+            <p data-i18n="footer.text">Designed & Built by Zhongqiang</p>
         </footer>
     </div>
 
-    <script src="script.js?v=3.0"></script>
+    <script src="script.js?v=4.0"></script>
 </body>
 
 </html>

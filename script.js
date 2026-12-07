@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const email = button.getAttribute('data-email');
             if (email && email !== '已复制！' && email !== 'Copied!') {
                 // Get current language
-                const currentLang = localStorage.getItem('lang') || 'en';
+                const currentLang = localStorage.getItem('lang') || 'zh';
                 const successMessage = currentLang === 'zh' ? '已复制！' : 'Copied!';
 
                 try {
@@ -119,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!postListContainer) return;
 
         const articles = await loadArticles();
-        const currentLang = localStorage.getItem('lang') || 'en';
+        const currentLang = localStorage.getItem('lang') || 'zh';
 
         // Use a DocumentFragment for better performance with multiple DOM insertions
         const fragment = document.createDocumentFragment();
@@ -210,14 +210,15 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!projectGridContainer) return;
 
         const projects = await loadProjects();
-        const currentLang = localStorage.getItem('lang') || 'en';
+        const currentLang = localStorage.getItem('lang') || 'zh';
 
         const fragment = document.createDocumentFragment();
         projectGridContainer.innerHTML = '';
 
-        // Homepage shows only the latest N projects
+        // Homepage shows only the latest N projects (open-source skills have their own section)
         const HOME_LIMIT = 6;
-        projects.slice(0, HOME_LIMIT).forEach(project => {
+        const homeProjects = projects.filter(p => p.kind !== 'skill');
+        homeProjects.slice(0, HOME_LIMIT).forEach(project => {
             fragment.appendChild(buildProjectCard(project, currentLang));
         });
         projectGridContainer.appendChild(fragment);
@@ -226,11 +227,183 @@ document.addEventListener('DOMContentLoaded', () => {
         const projectsSection = projectGridContainer.closest('.projects');
         const viewAllBtn = projectsSection && projectsSection.querySelector('.view-all-btn');
         if (viewAllBtn) {
-            viewAllBtn.style.display = projects.length > HOME_LIMIT ? '' : 'none';
+            viewAllBtn.style.display = homeProjects.length > HOME_LIMIT ? '' : 'none';
         }
 
         // Notify carousel buttons that content size may have changed
         projectGridContainer.dispatchEvent(new Event('scroll'));
+    }
+
+    // --- Open Source Skills Section ---
+    async function renderOpenSource() {
+        const grid = document.getElementById('opensource-grid');
+        if (!grid) return;
+
+        const projects = await loadProjects();
+        const currentLang = localStorage.getItem('lang') || 'zh';
+        const skills = projects.filter(p => p.kind === 'skill');
+
+        const fragment = document.createDocumentFragment();
+        grid.innerHTML = '';
+
+        skills.forEach(project => {
+            const title = project.title[currentLang] || project.title['zh'] || project.title['en'];
+            const summary = (project.summary && (project.summary[currentLang] || project.summary['zh'] || project.summary['en'])) || '';
+            const detailText = currentLang === 'zh' ? '介绍 →' : 'Read →';
+            const githubText = currentLang === 'zh' ? 'GitHub ↗' : 'GitHub ↗';
+
+            const card = document.createElement('div');
+            card.className = 'opensource-card';
+            card.innerHTML = `
+                <div class="opensource-name">${title}</div>
+                <p class="opensource-desc">${summary}</p>
+                <div class="opensource-links">
+                    ${project.repo ? `<a href="${project.repo}" target="_blank" rel="noopener">${githubText}</a>` : ''}
+                    <a href="project.html?doc=${project.path}" target="_blank">${detailText}</a>
+                </div>
+            `;
+            fragment.appendChild(card);
+        });
+        grid.appendChild(fragment);
+    }
+
+    // --- SEO & Article Meta Helpers ---
+    const SITE_URL = 'https://www.zhongqiang.wang/';
+    const normalizeDocPath = p => String(p || '').replace(/\.en\.md$/, '.md');
+
+    async function findDocMeta(docPath) {
+        const target = normalizeDocPath(docPath);
+        try {
+            const [arts, pros] = await Promise.all([
+                fetch('articles.json').then(r => r.ok ? r.json() : []).catch(() => []),
+                fetch('projects.json').then(r => r.ok ? r.json() : []).catch(() => [])
+            ]);
+            const article = arts.find(item => normalizeDocPath(item.path) === target);
+            if (article) return { item: article, kind: 'article', all: arts };
+            const project = pros.find(item => normalizeDocPath(item.path) === target);
+            if (project) return { item: project, kind: project.kind === 'skill' ? 'skill' : 'project', all: [...arts, ...pros] };
+            return null;
+        } catch (err) {
+            return null;
+        }
+    }
+
+    function extractDescription(text) {
+        const plain = text
+            .replace(/---[\s\S]*?---/, '')
+            .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+            .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+            .replace(/[#>*`_|]/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+        return plain.slice(0, 150);
+    }
+
+    function estimateReadingMinutes(text, lang) {
+        const plain = text.replace(/```[\s\S]*?```/g, ' ').replace(/[#>*`|!\[\]\(\)]/g, ' ').trim();
+        const cjk = (plain.match(/[\u4e00-\u9fa5]/g) || []).length;
+        const words = plain.replace(/[\u4e00-\u9fa5]/g, ' ').split(/\s+/).filter(Boolean).length;
+        const minutes = Math.max(1, Math.round(cjk / 400 + words / 200));
+        return lang === 'zh' ? `约 ${minutes} 分钟` : `~${minutes} min read`;
+    }
+
+    function setMetaTag(attr, key, content) {
+        let el = document.head.querySelector(`meta[${attr}="${key}"]`);
+        if (!el) {
+            el = document.createElement('meta');
+            el.setAttribute(attr, key);
+            document.head.appendChild(el);
+        }
+        el.setAttribute('content', content);
+    }
+
+    function applyPageSeo(info) {
+        document.title = `${info.title} | Zhongqiang`;
+        setMetaTag('name', 'description', info.description);
+        setMetaTag('property', 'og:title', info.title);
+        setMetaTag('property', 'og:description', info.description);
+        setMetaTag('property', 'og:type', 'article');
+        setMetaTag('property', 'og:url', info.url);
+        setMetaTag('property', 'og:site_name', 'Zhongqiang');
+        setMetaTag('property', 'og:image', SITE_URL + 'avatar.jpg');
+        setMetaTag('name', 'twitter:card', 'summary');
+        setMetaTag('name', 'twitter:title', info.title);
+        setMetaTag('name', 'twitter:description', info.description);
+
+        const ld = {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": info.title,
+            "description": info.description,
+            "url": info.url,
+            "mainEntityOfPage": info.url,
+            "inLanguage": info.lang === 'zh' ? 'zh-CN' : 'en',
+            "author": {
+                "@type": "Person",
+                "name": "Zhongqiang",
+                "url": SITE_URL
+            }
+        };
+        if (info.date) {
+            ld.datePublished = info.date.length === 7 ? info.date + '-01' : info.date.replace(/\./g, '-');
+        }
+        if (info.tags && info.tags.length) ld.keywords = info.tags.join(', ');
+
+        let ldScript = document.getElementById('page-jsonld');
+        if (!ldScript) {
+            ldScript = document.createElement('script');
+            ldScript.type = 'application/ld+json';
+            ldScript.id = 'page-jsonld';
+            document.head.appendChild(ldScript);
+        }
+        ldScript.textContent = JSON.stringify(ld);
+
+        // Breadcrumb text: 思考 vs 项目 vs 开源
+        const crumb = document.querySelector('.breadcrumb-current');
+        if (crumb && info.kind) {
+            crumb.removeAttribute('data-i18n');
+            if (info.kind === 'article') {
+                crumb.textContent = info.lang === 'zh' ? '思考' : 'Writings';
+            } else if (info.kind === 'skill') {
+                crumb.textContent = info.lang === 'zh' ? '开源' : 'Open Source';
+            } else {
+                crumb.textContent = info.lang === 'zh' ? '项目' : 'Projects';
+            }
+        }
+    }
+
+    function renderArticleMetaBar(container, info) {
+        const bar = document.createElement('div');
+        bar.className = 'article-meta';
+        const tagsHtml = (info.tags || []).map(t => `<span class="tag">[${t}]</span>`).join(' ');
+        bar.innerHTML = `
+            <div class="article-meta-row">
+                ${info.date ? `<span class="article-meta-date">${info.date}</span>` : ''}
+                ${info.readingTime ? `<span class="article-meta-time">${info.readingTime}</span>` : ''}
+            </div>
+            ${tagsHtml ? `<div class="article-meta-tags">${tagsHtml}</div>` : ''}
+        `;
+        container.insertBefore(bar, container.firstChild);
+    }
+
+    function renderRelatedContent(container, info, allItems) {
+        if (!info.tags || !info.tags.length || !Array.isArray(allItems)) return;
+        const related = allItems.filter(item => {
+            if (normalizeDocPath(item.path) === normalizeDocPath(info.path)) return false;
+            return (item.tags || []).some(t => info.tags.includes(t));
+        }).slice(0, 3);
+        if (!related.length) return;
+
+        const lang = info.lang;
+        const wrap = document.createElement('div');
+        wrap.className = 'related-articles';
+        const titleText = lang === 'zh' ? '相关内容' : 'Related';
+        const links = related.map(item => {
+            const title = item.title[lang] || item.title['zh'] || item.title['en'];
+            return `<li><a href="project.html?doc=${item.path}" target="_blank">${title}</a></li>`;
+        }).join('');
+        wrap.innerHTML = `<h3>${titleText}</h3><ul>${links}</ul>`;
+        container.appendChild(wrap);
     }
 
     // --- Secondary List Page (list.html) ---
@@ -239,39 +412,75 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!listContainer) return;
 
         const type = new URLSearchParams(window.location.search).get('type');
-        const currentLang = localStorage.getItem('lang') || 'en';
+        const currentLang = localStorage.getItem('lang') || 'zh';
         const titleEl = document.getElementById('list-title');
 
         listContainer.innerHTML = '';
 
         if (type === 'writings') {
             const articles = await loadArticles();
+            document.title = `${translations[currentLang]['section.writings']} | Zhongqiang`;
+            if (titleEl) {
+                titleEl.removeAttribute('data-i18n');
+                titleEl.textContent = translations[currentLang]['section.writings'];
+            }
+            listContainer.innerHTML = '';
+
+            const uniqueTags = [...new Set(articles.flatMap(a => a.tags))];
+            const filterBar = document.createElement('div');
+            filterBar.className = 'filter-bar';
+            const chips = [];
             const ul = document.createElement('ul');
             ul.className = 'post-list';
-            articles.forEach(article => {
-                const li = document.createElement('li');
-                li.className = 'post-item';
-                const title = article.title[currentLang] || article.title['zh'] || article.title['en'];
-                const tags = article.tags.map(tag => `<span class="tag">[${tag}]</span>`).join(' ');
-                li.innerHTML = `
-                    <span class="post-date">${article.date}</span>
-                    <a href="project.html?doc=${article.path}" class="post-title" target="_blank">
-                        ${tags} <span>${title}</span>
-                    </a>
-                `;
-                ul.appendChild(li);
+
+            const renderItems = (tag) => {
+                const items = tag === 'all' ? articles : articles.filter(a => a.tags.includes(tag));
+                ul.innerHTML = '';
+                items.forEach(article => {
+                    const li = document.createElement('li');
+                    li.className = 'post-item';
+                    const title = article.title[currentLang] || article.title['zh'] || article.title['en'];
+                    const tags = article.tags.map(tag => `<span class="tag">[${tag}]</span>`).join(' ');
+                    li.innerHTML = `
+                        <span class="post-date">${article.date}</span>
+                        <a href="project.html?doc=${article.path}" class="post-title" target="_blank">
+                            ${tags} <span>${title}</span>
+                        </a>
+                    `;
+                    ul.appendChild(li);
+                });
+            };
+
+            [['all', translations[currentLang]['filter.all']], ...uniqueTags.map(t => [t, t])].forEach(([tag, label]) => {
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.className = 'filter-chip' + (tag === 'all' ? ' active' : '');
+                chip.textContent = label;
+                chip.addEventListener('click', () => {
+                    chips.forEach(c => c.classList.remove('active'));
+                    chip.classList.add('active');
+                    renderItems(tag);
+                });
+                chips.push(chip);
+                filterBar.appendChild(chip);
             });
+
+            listContainer.appendChild(filterBar);
             listContainer.appendChild(ul);
-            if (titleEl) titleEl.setAttribute('data-i18n', 'section.writings');
+            renderItems('all');
         } else {
             const projects = await loadProjects();
+            document.title = `${translations[currentLang]['section.projects']} | Zhongqiang`;
+            if (titleEl) {
+                titleEl.removeAttribute('data-i18n');
+                titleEl.textContent = translations[currentLang]['section.projects'];
+            }
             const grid = document.createElement('div');
             grid.className = 'project-grid wrap';
             projects.forEach(project => {
                 grid.appendChild(buildProjectCard(project, currentLang));
             });
             listContainer.appendChild(grid);
-            if (titleEl) titleEl.setAttribute('data-i18n', 'section.projects');
         }
 
         updateContent(); // Refresh title translation
@@ -280,6 +489,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (document.querySelector('.project-grid')) {
         renderProjects();
     }
+    renderOpenSource();
 
     // --- Project Carousel Buttons ---
     (function initProjectCarousel() {
@@ -322,7 +532,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (docName) {
             // Get current language preference
-            const currentLang = localStorage.getItem('lang') || 'en';
+            const currentLang = localStorage.getItem('lang') || 'zh';
 
             // Try to load language-specific version first
             // If docName is "writing/ai-coach-review/aicoach-review.md"
@@ -372,6 +582,30 @@ document.addEventListener('DOMContentLoaded', () => {
                         }
                         marked.setOptions({ breaks: true, gfm: true });
                         markdownContainer.innerHTML = marked.parse(text);
+
+                        // --- SEO injection + meta bar + related content ---
+                        const siteLang = localStorage.getItem('lang') || 'zh';
+                        findDocMeta(docName).then(result => {
+                            const meta = result && result.item;
+                            const firstHeading = markdownContainer.querySelector('h1');
+                            const info = {
+                                lang: siteLang,
+                                kind: result ? result.kind : null,
+                                path: docName,
+                                title: meta
+                                    ? (meta.title[siteLang] || meta.title['zh'] || meta.title['en'])
+                                    : (firstHeading ? firstHeading.textContent : document.title),
+                                description: (meta && meta.summary && (meta.summary[siteLang] || meta.summary['zh'] || meta.summary['en']))
+                                    || extractDescription(text),
+                                date: meta ? meta.date : null,
+                                tags: meta ? (meta.tags || []) : [],
+                                readingTime: estimateReadingMinutes(text, siteLang),
+                                url: SITE_URL + 'project.html?doc=' + encodeURIComponent(normalizeDocPath(docName))
+                            };
+                            applyPageSeo(info);
+                            renderArticleMetaBar(markdownContainer, info);
+                            renderRelatedContent(markdownContainer, info, result ? result.all : []);
+                        }).catch(err => console.error('SEO injection failed:', err));
 
                         const codeBlocks = markdownContainer.querySelectorAll('pre code');
                         let needsHighlight = false;
@@ -590,12 +824,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const translations = {
         zh: {
             "nav.back": "返回",
-            "intro.title": "你好！我是 <span class=\"sticker\">@忠强</span>",
-            "intro.role": "AI 产品经理 | 6年经验 | 专注 Agent 与企业级 AI 应用",
-            "intro.desc": "AI、智能硬件与 SaaS 产品经验，云雀智能笔获 IF 设计金奖。近三年专注大模型应用落地，曾独立开发「小 AI 助理」，目前负责 AI Coach 与头部协作平台战略合作，赋能企业实现 AI 驱动的业务增长。",
+            "intro.title": "你好！我是 <span class=\"sticker\">@Zhongqiang</span>",
+            "intro.role": "AI 产品经理 | 6 年经验 | 专注 Agent 与企业级 AI 应用",
+            "intro.desc": "AI、智能硬件与 SaaS 产品经验，云雀智能笔获 IF 设计金奖。近三年专注大模型应用落地，曾独立开发「小 AI 助理」，目前负责 AI Coach 与头部协作平台战略合作。这里沉淀我做过的项目、跑通的方法和开源的 Agent Skills。",
             "section.projects": "项目",
+            "section.opensource": "开源",
+            "opensource.sub": "跑通的方法打包成可复用的 Agent Skill，全部 MIT 开源。",
+            "opensource.github": "GitHub ↗",
+            "opensource.detail": "介绍 →",
             "section.viewAll": "全部",
             "section.writings": "思考",
+            "related.title": "相关内容",
+            "filter.all": "全部",
+            "reading.label": "约 X 分钟",
             "projects.p1": "企业培训产品的 AI-Native 重构实践",
             "projects.p2": "AutoGLM 手机自动化初体验",
             "projects.p3": "AI 智慧笔 (IF红点奖)",
@@ -610,16 +851,23 @@ document.addEventListener('DOMContentLoaded', () => {
             "exp.job4.desc": "主导直播APP产品和PLG产品的功能设计。",
             "exp.job5.title": "产品运营 @ 某上市职业教育公司",
             "exp.job5.desc": "负责微信公众号与直播栏目。通过数据驱动优化页面逻辑，显著提升转化率。",
-            "footer.text": "Designed & Built by DaLin"
+            "footer.text": "Designed & Built by Zhongqiang"
         },
         en: {
             "nav.back": "Back",
-            "intro.title": "Hi！I'm <span class=\"sticker\">@DaLin</span>",
+            "intro.title": "Hi！I'm <span class=\"sticker\">@Zhongqiang</span>",
             "intro.role": "AI Product Manager | 6 Years Exp | Focus on Agent & Enterprise AI Applications",
-            "intro.desc": "Experience in AI, smart hardware and SaaS products. Skylark Smart Pen won IF Design Gold Award. Focused on LLM applications for the past three years, independently developed 'Little AI Assistant', currently leading AI Coach partnership with a top collaboration platform, enabling AI-driven business growth.",
+            "intro.desc": "Experience in AI, smart hardware and SaaS products. Skylark Smart Pen won IF Design Gold Award. Focused on LLM applications for the past three years, independently developed 'Little AI Assistant', currently leading AI Coach partnership with a top collaboration platform. This site collects my projects, validated methods, and open-source Agent Skills.",
             "section.projects": "Projects",
+            "section.opensource": "Open Source",
+            "opensource.sub": "Methods I've validated, packaged as reusable Agent Skills. All MIT licensed.",
+            "opensource.github": "GitHub ↗",
+            "opensource.detail": "Read →",
             "section.viewAll": "View All",
             "section.writings": "Writings",
+            "related.title": "Related",
+            "filter.all": "All",
+            "reading.label": "~X min read",
             "projects.p1": "AI-Native Refactoring of Corporate Training Products",
             "projects.p2": "AutoGLM Mobile Automation Beginner Tutorial",
             "projects.p3": "AI Smart Pen (IF Award)",
@@ -634,13 +882,13 @@ document.addEventListener('DOMContentLoaded', () => {
             "exp.job4.desc": "Led feature design for live streaming app and PLG product.",
             "exp.job5.title": "Product Operations @ Listed Voc-Ed Co.",
             "exp.job5.desc": "Managed WeChat official account & live streaming. Data-driven page optimization.",
-            "footer.text": "Designed & Built by DaLin"
+            "footer.text": "Designed & Built by Zhongqiang"
         }
     };
 
     const langToggleBtn = document.getElementById('lang-toggle');
     // Check for saved language preference, default to English
-    let currentLang = localStorage.getItem('lang') || 'en';
+    let currentLang = localStorage.getItem('lang') || 'zh';
 
     function updateContent() {
         const elements = document.querySelectorAll('[data-i18n]');

@@ -1,22 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project Details</title>
+    <title>Zhongqiang | 文章与项目</title>
+    <meta name="description" content="Zhongqiang 的文章与项目复盘：AI Agent、企业级 AI 应用、智能硬件。">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400&display=swap"
         rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400&display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="style.css?v=3.0">
+    <link rel="stylesheet" href="style.css?v=4.0">
     <script>
         (function () {
             var doc = new URLSearchParams(location.search).get('doc');
             if (!doc) return;
-            var lang = localStorage.getItem('lang') || 'en';
+            var lang = localStorage.getItem('lang') || 'zh';
             var base = doc.endsWith('.en.md') ? doc.slice(0, -6) + '.md' : doc;
             var target = lang === 'en' ? base.replace(/\.md$/, '.en.md') : base;
             window.__mdPrefetch = {
@@ -95,7 +97,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/marked@11.1.1/marked.min.js"></script>
-    <script src="script.js?v=2.9"></script>
+    <script src="script.js?v=4.0"></script>
     <script>
         // Ensure theme and language state are applied on page load
         // Note: script.js will handle language toggle, this only handles initial theme setup
