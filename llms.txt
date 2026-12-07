@@ -4,30 +4,30 @@
 
 ## 文章
 
-- [当 AI 开始自己花钱（When AI Starts Spending Money）](https://www.zhongqiang.wang/project.html?doc=writing%2F2026-03-07%2Faio-thinking.md): GEO 是让 AI 提到你，AIO 是让 AI 直接调用你的服务。从曝光逻辑到调用逻辑，谈个人网站为什么必须变得机器可读。
-- [当对话框消失之后（When the Chat Box Disappears）](https://www.zhongqiang.wang/project.html?doc=writing%2F2026-01-13%2F13o2TtEe.md): AI 的入口正在从独立的对话 App 消失，藏进微信、飞书和每个功能背后。对话框消失之后，产品该长什么样？
-- [别把 AI 当搜索引擎（Don't Treat AI Like a Search Engine）](https://www.zhongqiang.wang/project.html?doc=writing%2F2026-01-10%2F1leRtort.md): Zero-shot 提示就是把 AI 当搜索引擎：扔一个问题进去，指望它自己悟。做 AI 教练产品时悟到的提示词方法论。
-- [我让 AI 接管了我的手机（I Let AI Take Over My Phone）](https://www.zhongqiang.wang/project.html?doc=writing%2F2025-12-12%2Fautoglm.md): AutoGLM 手机自动化实测：屏幕亮起、微信打开、消息发出，全程没碰手机。AI Agent 走向真机的第一手体验。
-- [做一个 AI 教练产品，我学到的三件事（Three Things I Learned Building an AI Coach Product）](https://www.zhongqiang.wang/project.html?doc=writing%2F2025-12-07%2Faicoach-review.md): 把企业销售培训从看完课、考过试，重构成对练和过程反馈。AI 教练产品从 0 到 1 的实战复盘。
-- [我养死了一盆百叶竹，然后做了一个 AI（I Killed a Bamboo Plant, Then Built an AI）](https://www.zhongqiang.wang/project.html?doc=writing%2F2025-12-01%2F1Cd1-UO3.md): 养死一盆百叶竹之后做了 PlantCare：拍张照识别植物、告诉你怎么养。一个 AI 小项目的完整记录。
+- [当 AI 开始自己花钱（When AI Starts Spending Money）](https://zhongqiang.wang/project.html?doc=writing%2F2026-03-07%2Faio-thinking.md): GEO 是让 AI 提到你，AIO 是让 AI 直接调用你的服务。从曝光逻辑到调用逻辑，谈个人网站为什么必须变得机器可读。
+- [当对话框消失之后（When the Chat Box Disappears）](https://zhongqiang.wang/project.html?doc=writing%2F2026-01-13%2F13o2TtEe.md): AI 的入口正在从独立的对话 App 消失，藏进微信、飞书和每个功能背后。对话框消失之后，产品该长什么样？
+- [别把 AI 当搜索引擎（Don't Treat AI Like a Search Engine）](https://zhongqiang.wang/project.html?doc=writing%2F2026-01-10%2F1leRtort.md): Zero-shot 提示就是把 AI 当搜索引擎：扔一个问题进去，指望它自己悟。做 AI 教练产品时悟到的提示词方法论。
+- [我让 AI 接管了我的手机（I Let AI Take Over My Phone）](https://zhongqiang.wang/project.html?doc=writing%2F2025-12-12%2Fautoglm.md): AutoGLM 手机自动化实测：屏幕亮起、微信打开、消息发出，全程没碰手机。AI Agent 走向真机的第一手体验。
+- [做一个 AI 教练产品，我学到的三件事（Three Things I Learned Building an AI Coach Product）](https://zhongqiang.wang/project.html?doc=writing%2F2025-12-07%2Faicoach-review.md): 把企业销售培训从看完课、考过试，重构成对练和过程反馈。AI 教练产品从 0 到 1 的实战复盘。
+- [我养死了一盆百叶竹，然后做了一个 AI（I Killed a Bamboo Plant, Then Built an AI）](https://zhongqiang.wang/project.html?doc=writing%2F2025-12-01%2F1Cd1-UO3.md): 养死一盆百叶竹之后做了 PlantCare：拍张照识别植物、告诉你怎么养。一个 AI 小项目的完整记录。
 
 ## 项目
 
-- [医学科普漫画](https://www.zhongqiang.wang/project.html?doc=projects%2Fmedical-comic.md): 把化验单上的一个疑问拍成一百秒竖版微缩片，画面全由代码绘制。第 2 期从 3 分 57 秒砍到 1 分 40 秒，靠删知识点，不靠加速。
-- [AI Coach：企业培训的 AI-Native 实践](https://www.zhongqiang.wang/project.html?doc=writing%2F2025-12-07%2Faicoach-review.md): 把销售培训从看完课、考过试改成对练和过程反馈。没有公开的客户名、合同或练习录音。
-- [云雀智能笔：IF 设计金奖产品](https://www.zhongqiang.wang/project.html?doc=projects%2Fskylark-pen.md): 就是红点 2022 的 YQ·SKYLARK（一起作业）。北师大附中课堂上有点阵笔同步作答的报道；闵行智慧纸笔项目覆盖全区公办中小学。
+- [医学科普漫画](https://zhongqiang.wang/project.html?doc=projects%2Fmedical-comic.md): 把化验单上的一个疑问拍成一百秒竖版微缩片，画面全由代码绘制。第 2 期从 3 分 57 秒砍到 1 分 40 秒，靠删知识点，不靠加速。
+- [AI Coach：企业培训的 AI-Native 实践](https://zhongqiang.wang/project.html?doc=writing%2F2025-12-07%2Faicoach-review.md): 把销售培训从看完课、考过试改成对练和过程反馈。没有公开的客户名、合同或练习录音。
+- [云雀智能笔：IF 设计金奖产品](https://zhongqiang.wang/project.html?doc=projects%2Fskylark-pen.md): 就是红点 2022 的 YQ·SKYLARK（一起作业）。北师大附中课堂上有点阵笔同步作答的报道；闵行智慧纸笔项目覆盖全区公办中小学。
 
 ## 开源 Skills
 
-- [科普漫画 Skill](https://www.zhongqiang.wang/project.html?doc=projects%2Fscience-comic-skill.md): 给自媒体一键生成科普条漫的 Agent Skill：事实核查 → 角色卡锚定 → 分镜 → 逐格出图 → 文字合成。（开源：https://github.com/trumanzhongqiang/science-comic-skill）
-- [个人传记 Skill](https://www.zhongqiang.wang/project.html?doc=projects%2Fbiography-skill.md): 帮普通人写个人传记的 Agent Skill：访谈式采集回忆 → 自动整理时间线 → 章节化成稿。（开源：https://github.com/trumanzhongqiang/biography-skill）
-- [原创音乐 Skill](https://www.zhongqiang.wang/project.html?doc=projects%2Fmusic-skill.md): 从一句情绪到一首完整的歌：歌词 → 曲风提示词 → MV 概念 → 分镜 → 视频提示词，Suno-ready。（开源：https://github.com/trumanzhongqiang/music-skill）
-- [私房菜 Skill](https://www.zhongqiang.wang/project.html?doc=projects%2Fhome-menu-skill.md): 帮每个家庭设计专属菜单的 Agent Skill：家庭画像 → 周菜单 → 采购清单 → 反馈进化，越用越懂你家的胃。（开源：https://github.com/trumanzhongqiang/home-menu-skill）
-- [歌词对齐 LRC Skill](https://www.zhongqiang.wang/project.html?doc=projects%2Flyrics-align-lrc.md): 把歌曲音频和用户原词对齐成行级 LRC：本机 whisper.cpp 只提供时间，正文保持原词不动。（开源：https://github.com/trumanzhongqiang/lyrics-align-lrc）
-- [小 AI 助理](https://www.zhongqiang.wang/project.html?doc=projects%2Flittle-ai-assistant.md): 全职独立开发期的核心作品：一个面向个人用户的全能 AI 助理产品，跑通 AI 工具 + 知识付费闭环。
+- [科普漫画 Skill](https://zhongqiang.wang/project.html?doc=projects%2Fscience-comic-skill.md): 给自媒体一键生成科普条漫的 Agent Skill：事实核查 → 角色卡锚定 → 分镜 → 逐格出图 → 文字合成。（开源：https://github.com/trumanzhongqiang/science-comic-skill）
+- [个人传记 Skill](https://zhongqiang.wang/project.html?doc=projects%2Fbiography-skill.md): 帮普通人写个人传记的 Agent Skill：访谈式采集回忆 → 自动整理时间线 → 章节化成稿。（开源：https://github.com/trumanzhongqiang/biography-skill）
+- [原创音乐 Skill](https://zhongqiang.wang/project.html?doc=projects%2Fmusic-skill.md): 从一句情绪到一首完整的歌：歌词 → 曲风提示词 → MV 概念 → 分镜 → 视频提示词，Suno-ready。（开源：https://github.com/trumanzhongqiang/music-skill）
+- [私房菜 Skill](https://zhongqiang.wang/project.html?doc=projects%2Fhome-menu-skill.md): 帮每个家庭设计专属菜单的 Agent Skill：家庭画像 → 周菜单 → 采购清单 → 反馈进化，越用越懂你家的胃。（开源：https://github.com/trumanzhongqiang/home-menu-skill）
+- [歌词对齐 LRC Skill](https://zhongqiang.wang/project.html?doc=projects%2Flyrics-align-lrc.md): 把歌曲音频和用户原词对齐成行级 LRC：本机 whisper.cpp 只提供时间，正文保持原词不动。（开源：https://github.com/trumanzhongqiang/lyrics-align-lrc）
+- [小 AI 助理](https://zhongqiang.wang/project.html?doc=projects%2Flittle-ai-assistant.md): 全职独立开发期的核心作品：一个面向个人用户的全能 AI 助理产品，跑通 AI 工具 + 知识付费闭环。
 
 ## 联系
 
 - 邮箱：zhongqiang.wang@foxmail.com
 - GitHub：https://github.com/trumanzhongqiang
-- 订阅更新：https://www.zhongqiang.wang/rss.xml
+- 订阅更新：https://zhongqiang.wang/rss.xml

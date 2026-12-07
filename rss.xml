@@ -2,49 +2,49 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
     <title>Zhongqiang 的文章</title>
-    <link>https://www.zhongqiang.wang/</link>
+    <link>https://zhongqiang.wang/</link>
     <description>AI 产品经理 Zhongqiang：Agent 与企业级 AI 应用的项目复盘与方法论</description>
     <language>zh-cn</language>
-    <atom:link href="https://www.zhongqiang.wang/rss.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://zhongqiang.wang/rss.xml" rel="self" type="application/rss+xml" />
     <item>
         <title>当 AI 开始自己花钱</title>
-        <link>https://www.zhongqiang.wang/project.html?doc=writing%2F2026-03-07%2Faio-thinking.md</link>
-        <guid isPermaLink="true">https://www.zhongqiang.wang/project.html?doc=writing%2F2026-03-07%2Faio-thinking.md</guid>
+        <link>https://zhongqiang.wang/project.html?doc=writing%2F2026-03-07%2Faio-thinking.md</link>
+        <guid isPermaLink="true">https://zhongqiang.wang/project.html?doc=writing%2F2026-03-07%2Faio-thinking.md</guid>
         <pubDate>Sat, 07 Mar 2026 01:00:00 GMT</pubDate>
         <description>GEO 是让 AI 提到你，AIO 是让 AI 直接调用你的服务。从曝光逻辑到调用逻辑，谈个人网站为什么必须变得机器可读。</description>
     </item>
     <item>
         <title>当对话框消失之后</title>
-        <link>https://www.zhongqiang.wang/project.html?doc=writing%2F2026-01-13%2F13o2TtEe.md</link>
-        <guid isPermaLink="true">https://www.zhongqiang.wang/project.html?doc=writing%2F2026-01-13%2F13o2TtEe.md</guid>
+        <link>https://zhongqiang.wang/project.html?doc=writing%2F2026-01-13%2F13o2TtEe.md</link>
+        <guid isPermaLink="true">https://zhongqiang.wang/project.html?doc=writing%2F2026-01-13%2F13o2TtEe.md</guid>
         <pubDate>Tue, 13 Jan 2026 01:00:00 GMT</pubDate>
         <description>AI 的入口正在从独立的对话 App 消失，藏进微信、飞书和每个功能背后。对话框消失之后，产品该长什么样？</description>
     </item>
     <item>
         <title>别把 AI 当搜索引擎</title>
-        <link>https://www.zhongqiang.wang/project.html?doc=writing%2F2026-01-10%2F1leRtort.md</link>
-        <guid isPermaLink="true">https://www.zhongqiang.wang/project.html?doc=writing%2F2026-01-10%2F1leRtort.md</guid>
+        <link>https://zhongqiang.wang/project.html?doc=writing%2F2026-01-10%2F1leRtort.md</link>
+        <guid isPermaLink="true">https://zhongqiang.wang/project.html?doc=writing%2F2026-01-10%2F1leRtort.md</guid>
         <pubDate>Sat, 10 Jan 2026 01:00:00 GMT</pubDate>
         <description>Zero-shot 提示就是把 AI 当搜索引擎：扔一个问题进去，指望它自己悟。做 AI 教练产品时悟到的提示词方法论。</description>
     </item>
     <item>
         <title>我让 AI 接管了我的手机</title>
-        <link>https://www.zhongqiang.wang/project.html?doc=writing%2F2025-12-12%2Fautoglm.md</link>
-        <guid isPermaLink="true">https://www.zhongqiang.wang/project.html?doc=writing%2F2025-12-12%2Fautoglm.md</guid>
+        <link>https://zhongqiang.wang/project.html?doc=writing%2F2025-12-12%2Fautoglm.md</link>
+        <guid isPermaLink="true">https://zhongqiang.wang/project.html?doc=writing%2F2025-12-12%2Fautoglm.md</guid>
         <pubDate>Fri, 12 Dec 2025 01:00:00 GMT</pubDate>
         <description>AutoGLM 手机自动化实测：屏幕亮起、微信打开、消息发出，全程没碰手机。AI Agent 走向真机的第一手体验。</description>
     </item>
     <item>
         <title>做一个 AI 教练产品，我学到的三件事</title>
-        <link>https://www.zhongqiang.wang/project.html?doc=writing%2F2025-12-07%2Faicoach-review.md</link>
-        <guid isPermaLink="true">https://www.zhongqiang.wang/project.html?doc=writing%2F2025-12-07%2Faicoach-review.md</guid>
+        <link>https://zhongqiang.wang/project.html?doc=writing%2F2025-12-07%2Faicoach-review.md</link>
+        <guid isPermaLink="true">https://zhongqiang.wang/project.html?doc=writing%2F2025-12-07%2Faicoach-review.md</guid>
         <pubDate>Sun, 07 Dec 2025 01:00:00 GMT</pubDate>
         <description>把企业销售培训从看完课、考过试，重构成对练和过程反馈。AI 教练产品从 0 到 1 的实战复盘。</description>
     </item>
     <item>
         <title>我养死了一盆百叶竹，然后做了一个 AI</title>
-        <link>https://www.zhongqiang.wang/project.html?doc=writing%2F2025-12-01%2F1Cd1-UO3.md</link>
-        <guid isPermaLink="true">https://www.zhongqiang.wang/project.html?doc=writing%2F2025-12-01%2F1Cd1-UO3.md</guid>
+        <link>https://zhongqiang.wang/project.html?doc=writing%2F2025-12-01%2F1Cd1-UO3.md</link>
+        <guid isPermaLink="true">https://zhongqiang.wang/project.html?doc=writing%2F2025-12-01%2F1Cd1-UO3.md</guid>
         <pubDate>Mon, 01 Dec 2025 01:00:00 GMT</pubDate>
         <description>养死一盆百叶竹之后做了 PlantCare：拍张照识别植物、告诉你怎么养。一个 AI 小项目的完整记录。</description>
     </item>

@@ -13,7 +13,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const SITE = 'https://www.zhongqiang.wang/';
+const SITE = 'https://zhongqiang.wang/';
 const ROOT = __dirname;
 
 const articles = JSON.parse(fs.readFileSync(path.join(ROOT, 'articles.json'), 'utf8'));

@@ -268,7 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // --- SEO & Article Meta Helpers ---
-    const SITE_URL = 'https://www.zhongqiang.wang/';
+    const SITE_URL = 'https://zhongqiang.wang/';
     const normalizeDocPath = p => String(p || '').replace(/\.en\.md$/, '.md');
 
     async function findDocMeta(docPath) {
